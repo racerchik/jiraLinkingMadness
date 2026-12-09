@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Cancel everything related” — a Jira link graph</title>
+<meta name="description" content="One canceled project, one innocent request, and 17,901 “related” tickets. Interactive visualizations of how Jira links turn into a blast radius.">
+<meta property="og:title" content="“Cancel everything related” — a Jira link graph">
+<meta property="og:description" content="One canceled project, one innocent request, and 17,901 “related” tickets.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#f7f6f3;--panel:#ffffff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e3e1dc;
+  --scope:#2563eb;--open:#e8590c;--hl:#d6336c;--chip:#efede8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141417;--panel:#1d1d22;--ink:#ececf0;--muted:#9a9aa4;--line:#2e2e35;
+  --scope:#5b8cff;--open:#ff8a3d;--hl:#ff5c93;--chip:#26262c;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:56px 20px 64px}
+.eyebrow{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:10px 0 18px}
+h1 .muted{color:var(--muted)}
+.lede{font-size:19px;color:var(--muted);max-width:720px;margin:0}
+.lede b{color:var(--ink)}
+.quote{margin:28px 0 0;border-left:4px solid var(--hl);padding:14px 18px;background:var(--panel);border-radius:0 12px 12px 0;max-width:720px}
+.quote q{font-weight:700;color:var(--hl)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .n{font-size:30px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .l{font-size:13px;color:var(--muted)}
+.stat.scope .n{color:var(--scope)} .stat.open .n{color:var(--open)} .stat.all .n{color:var(--hl)}
+h2{font-size:24px;letter-spacing:-.01em;margin:56px 0 6px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .15s,transform .15s,box-shadow .15s}
+a.card:hover{border-color:var(--muted);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted)}
+.card .go{margin-top:auto;font-weight:650}
+.card.tour .go{color:var(--hl)} .card.blast .go{color:var(--scope)}
+.art{height:120px;border-radius:10px;background:var(--chip);position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+ol{padding-left:22px;max-width:760px} li{margin:8px 0} li b{color:var(--ink)}
+code{background:var(--chip);border-radius:5px;padding:1px 6px;font-size:.92em}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Jira link graph · a cautionary tale</div>
+  <h1>“Cancel everything related to P05-35.”<br><span class="muted">Sure. All 17,901 tickets?</span></h1>
+  <p class="lede">P05-35 was one canceled project with <b>46 tickets</b> of real scope. But if you follow every Jira link out of it (parent, epic, “relates to”, “blocks”, “clones”…), you end up crawling <b>17,901 tickets across 32 projects</b>, most of the company’s Jira.</p>
+
+  <div class="quote">This all started with a real ticket, linked directly to the project: <q>“Close everything related to P05-35.”</q> A perfectly reasonable request, until you ask what “related” means.</div>
+
+  <div class="stats">
+    <div class="stat scope"><div class="n">46</div><div class="l">tickets actually in scope</div></div>
+    <div class="stat all"><div class="n">17,901</div><div class="l">tickets reachable by links</div></div>
+    <div class="stat open"><div class="n">2,131</div><div class="l">still-open tickets a sweep would cancel</div></div>
+    <div class="stat"><div class="n">21</div><div class="l">hops to reach the farthest one</div></div>
+  </div>
+
+  <h2>Explore it</h2>
+  <div class="cards">
+    <a class="card tour" href="tour_public.html">
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="120" fill="#05060c"/>
+        <g fill="none" stroke="rgba(120,140,230,.35)"><circle cx="200" cy="60" r="22"/><circle cx="200" cy="60" r="44"/><circle cx="200" cy="60" r="70"/><circle cx="200" cy="60" r="100"/><circle cx="200" cy="60" r="135"/></g>
+        <g fill="#ff8a3d"><circle cx="150" cy="28" r="2"/><circle cx="262" cy="85" r="2"/><circle cx="310" cy="40" r="2"/><circle cx="95" cy="92" r="2"/><circle cx="330" cy="100" r="2"/><circle cx="70" cy="30" r="2"/></g>
+        <g fill="rgba(170,185,230,.6)"><circle cx="230" cy="30" r="1.5"/><circle cx="170" cy="95" r="1.5"/><circle cx="120" cy="55" r="1.5"/><circle cx="285" cy="62" r="1.5"/><circle cx="350" cy="25" r="1.5"/><circle cx="45" cy="70" r="1.5"/><circle cx="255" cy="110" r="1.5"/></g>
+        <polyline points="200,60 222,48 262,85 310,40" fill="none" stroke="#ff4f8b" stroke-width="2"/>
+        <circle cx="200" cy="60" r="6" fill="#7fb2ff"/>
+      </svg></div>
+      <div class="tag">Guided tour · best on desktop</div>
+      <h3>The Expedition</h3>
+      <p>A narrated fly-through: start at the canceled project and watch “related” spread ring by ring, follow one absurd chain of links, then fly around the whole graph yourself.</p>
+      <div class="go">Start the tour →</div>
+    </a>
+    <a class="card blast" href="blast_radius_public.html">
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+        <g fill="currentColor" opacity=".25"><rect x="40" y="96" width="14" height="4"/><rect x="58" y="90" width="14" height="10"/><rect x="76" y="80" width="14" height="20"/><rect x="94" y="62" width="14" height="38"/><rect x="112" y="40" width="14" height="60"/><rect x="130" y="22" width="14" height="78"/><rect x="148" y="30" width="14" height="70"/><rect x="166" y="52" width="14" height="48"/><rect x="184" y="72" width="14" height="28"/><rect x="202" y="86" width="14" height="14"/><rect x="220" y="94" width="14" height="6"/></g>
+        <g transform="translate(270 0)"><rect x="0" y="22" width="110" height="10" rx="3" style="fill:var(--scope)"/><rect x="0" y="44" width="20" height="10" rx="3" style="fill:var(--muted)" opacity=".5"/><rect x="0" y="66" width="60" height="10" rx="3" style="fill:var(--muted)" opacity=".5"/><rect x="0" y="88" width="110" height="10" rx="3" style="fill:var(--hl)"/></g>
+      </svg></div>
+      <div class="tag">Interactive explainer</div>
+      <h3>The Blast Radius</h3>
+      <p>Scrub through the crawl hop by hop, trace the exact chain of links from any ticket back to the start, and see how the count changes with each definition of “related.”</p>
+      <div class="go">Open the explainer →</div>
+    </a>
+  </div>
+
+  <h2>The takeaway</h2>
+  <ol>
+    <li><b>A link is not a scope.</b> Every link connects your ticket to everything the other ticket is connected to.</li>
+    <li><b>Use hierarchy for ownership.</b> Parent, epic and sub-task links mean “this is part of that.” Only that tree is safe to bulk-act on.</li>
+    <li><b>Use “relates to” sparingly.</b> It carries no meaning, never expires, and is the main bridge between unrelated work.</li>
+    <li><b>Define the query before any bulk action</b>, e.g. <code>issue in childIssuesOf("P05-35")</code>, a label or a fix version. Never “everything related.”</li>
+    <li><b>Words matter.</b> “Related” felt precise to whoever wrote the ticket. In Jira it meant 17,901 tickets.</li>
+  </ol>
+
+  <footer>Real Jira data, anonymized: ticket keys, summaries, people and labels have been replaced with placeholders; the link structure is unchanged. 17,901 issues, 39,245 links.</footer>
+</main>
+</body>
+</html>
